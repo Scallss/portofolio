@@ -1,67 +1,38 @@
-import { useEffect, useState } from 'react'
-import { cn } from '@/lib/utils'
+import { Button } from '@/components/ui/button'
+import { profile } from '@/data/profile'
 
 const links = [
-  { id: 'home', label: 'Home' },
+  { id: 'work', label: 'Work' },
   { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
   { id: 'achievements', label: 'Achievements' },
   { id: 'skills', label: 'Skills' },
 ]
 
+/** Sticky from tablet width up. On phones it is two rows and scrolls away. */
 export function Navbar() {
-  const [active, setActive] = useState<string | null>(null)
-
-  useEffect(() => {
-    const sections = links
-      .map((l) => document.getElementById(l.id))
-      .filter((el): el is HTMLElement => el !== null)
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id)
-          }
-        }
-      },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 },
-    )
-
-    sections.forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-
   return (
-    <div className="sticky top-0 z-50 border-b border-border/70 bg-background/80 backdrop-blur-md">
-      <nav className="flex items-center justify-between px-6 py-3.5 md:px-12 xl:px-20 2xl:px-32">
-        <a
-          href="#top"
-          onClick={(e) => {
-            e.preventDefault()
-            window.scrollTo({ top: 0, behavior: 'smooth' })
-          }}
-          className="font-display text-xl font-bold tracking-tight"
-        >
-          PHF
+    <header className="page-x py-3 md:sticky md:top-0 md:z-40 md:bg-background/90 md:backdrop-blur-md">
+      <nav className="wrap flex flex-wrap items-center gap-y-1">
+        <a href="#main" className="mr-auto py-2 font-display text-xl font-semibold">
+          {profile.name}
         </a>
 
-        <ul className="flex items-center gap-4 font-mono text-sm sm:gap-6">
+        <ul className="order-last flex w-full flex-wrap gap-x-5 font-medium md:order-none md:mr-7 md:w-auto md:gap-x-7">
           {links.map((link) => (
             <li key={link.id}>
-              <a
-                href={`#${link.id}`}
-                className={cn(
-                  'transition-colors hover:text-foreground',
-                  active === link.id ? 'text-foreground' : 'text-muted-foreground',
-                )}
-              >
+              <a href={`#${link.id}`} className="block py-2.5 underline-offset-4 hover:underline">
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
+
+        <Button asChild className="h-11 rounded-xl px-5 text-base font-semibold">
+          <a href={profile.resume} target="_blank" rel="noreferrer">
+            Resume
+          </a>
+        </Button>
       </nav>
-    </div>
+    </header>
   )
 }

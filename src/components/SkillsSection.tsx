@@ -1,32 +1,34 @@
-import { Section } from '@/components/Section'
-import { RingDots } from '@/components/decor/DecorShapes'
-import { skills } from '@/data/skills'
+import { Badge } from '@/components/ui/badge'
+import { practices, skills } from '@/data/skills'
+import { cn } from '@/lib/utils'
 
 export function SkillsSection() {
   return (
-    <Section id="skills" title="Skills">
-      <div
-        className="glow-blob top-1/2 right-0 size-72 -translate-y-1/2 bg-[var(--chart-5)]/[0.08] md:size-96"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-1/2 left-6 hidden size-28 -translate-y-1/2 opacity-60 xl:block"
-        aria-hidden="true"
-        style={{
-          backgroundImage: 'radial-gradient(var(--border) 1.5px, transparent 1.5px)',
-          backgroundSize: '14px 14px',
-        }}
-      />
-      <RingDots className="absolute right-8 bottom-2 hidden lg:block" size={56} />
+    <section id="skills" className="page-x section-y pt-0 scroll-mt-6 md:scroll-mt-20">
+      <div className="wrap">
+        <h2 className="heading-section mb-9">Skills</h2>
 
-      <ul className="relative grid grid-cols-2 gap-x-6 gap-y-10 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-7">
-        {skills.map(({ name, icon: Icon, color }) => (
-          <li key={name} className="flex items-center gap-2.5">
-            <Icon size={20} color={color} className="shrink-0" />
-            <span className="text-sm">{name}</span>
-          </li>
-        ))}
-      </ul>
-    </Section>
+        <div className="flex flex-col gap-6 rounded-3xl bg-card p-5 sm:p-10">
+          {/* One list: AI/ML chips carry the accent outline, with no divider. */}
+          <ul className="flex flex-wrap gap-2.5">
+            {skills.map(({ name, icon: Icon, color, ai }) => (
+              <li key={name}>
+                <Badge
+                  variant="outline"
+                  className={cn(
+                    'h-11 gap-2.5 px-4 text-base [&>svg]:size-[1.125rem]!',
+                    ai && 'border-brand',
+                  )}
+                >
+                  <Icon aria-hidden="true" style={{ color }} />
+                  {name}
+                </Badge>
+              </li>
+            ))}
+          </ul>
+          <p className="text-[1.0625rem] text-muted-foreground">{practices}</p>
+        </div>
+      </div>
+    </section>
   )
 }

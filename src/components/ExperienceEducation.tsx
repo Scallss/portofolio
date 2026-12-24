@@ -1,60 +1,37 @@
-import { Section } from '@/components/Section'
-import { DashedCircle, RingDots } from '@/components/decor/DecorShapes'
-import { timeline, trackMeta } from '@/data/timeline'
+import { timeline } from '@/data/timeline'
+import { cn } from '@/lib/utils'
 
 export function ExperienceEducation() {
   return (
-    <Section id="experience" title="Experience &amp; education" className="mt-12 md:mt-20">
-      <div
-        className="glow-blob top-0 right-0 size-72 bg-[var(--accent-amber)]/[0.1] md:size-96"
-        aria-hidden="true"
-      />
-      <div
-        className="glow-blob bottom-10 left-0 size-64 bg-[var(--chart-2)]/[0.12] md:size-80"
-        aria-hidden="true"
-      />
-      <RingDots className="absolute top-8 left-4 hidden lg:block xl:left-14" size={56} />
-      <DashedCircle
-        className="absolute right-6 bottom-16 hidden lg:block xl:right-16"
-        color="var(--accent-violet)"
-        size={72}
-      />
+    <section id="experience" className="page-x section-y pt-0 scroll-mt-6 md:scroll-mt-20">
+      <div className="wrap">
+        <h2 className="heading-section mb-10">Experience and education</h2>
 
-      <ol className="relative flex flex-col gap-10 md:gap-12 lg:px-40">
-        {timeline.map((entry) => {
-          const meta = trackMeta[entry.track]
-          return (
+        <ol className="flex flex-col gap-9 border-l border-border">
+          {timeline.map((entry, i) => (
             <li
-              key={entry.role + entry.org}
-              className="grid grid-cols-[3.5rem_1fr] gap-5 sm:grid-cols-[4.5rem_1fr] sm:gap-8 md:grid-cols-[6rem_1fr] md:gap-10"
+              key={`${entry.role}-${entry.org}`}
+              className="relative grid gap-x-8 gap-y-2 pl-7 md:grid-cols-[11rem_minmax(0,1fr)] md:pl-9 lg:grid-cols-[13rem_minmax(0,1fr)_minmax(0,1fr)]"
             >
               <span
-                className="font-mono text-3xl leading-none font-bold sm:text-4xl md:text-5xl"
-                style={{ color: meta.textColor }}
-              >
-                {entry.year}
-              </span>
-
-              <div
-                className="border-l-2 pl-5 sm:pl-8 md:pl-10"
-                style={{ borderColor: meta.textColor }}
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-                  <p className="font-display text-lg font-semibold">{entry.role}</p>
-                  <span
-                    className="inline-flex items-center rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium text-white"
-                    style={{ backgroundColor: meta.badgeColor }}
-                  >
-                    {entry.period}
-                  </span>
-                </div>
-                <p className="text-sm text-muted-foreground">{entry.org}</p>
-                {entry.detail && <p className="mt-1.5 max-w-lg text-sm">{entry.detail}</p>}
+                aria-hidden="true"
+                className={cn(
+                  'absolute top-1.5 -left-[6px] size-[11px] rounded-full',
+                  i === 0 ? 'bg-brand' : 'bg-[#8e9294]',
+                )}
+              />
+              <p className="text-[0.9375rem] text-muted-foreground tabular-nums">{entry.period}</p>
+              <div>
+                <h3 className="text-lg leading-snug font-semibold">{entry.role}</h3>
+                <p className="text-[0.9375rem] text-muted-foreground">{entry.org}</p>
               </div>
+              {entry.note && (
+                <p className="leading-relaxed md:col-start-2 lg:col-start-auto">{entry.note}</p>
+              )}
             </li>
-          )
-        })}
-      </ol>
-    </Section>
+          ))}
+        </ol>
+      </div>
+    </section>
   )
 }

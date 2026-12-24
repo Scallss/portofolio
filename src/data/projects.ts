@@ -1,82 +1,83 @@
-export interface Project {
-  id: string
-  title: string
-  description: string
-  stack: string[]
-  role: string
-  /** path under /src/assets, provided later — undefined renders a placeholder */
-  image?: string
-  /** 'contain' for diagrams/screenshots that shouldn't be cropped — rendered on a white pad */
-  imageFit?: 'cover' | 'contain'
-  /** set only for projects whose code may be publicly linked */
-  repoUrl?: string
-  /** research projects are private/unpublished — no "View Code" link, ever */
-  private?: boolean
+import { screens } from '@/data/screens'
+
+// Research is private and unpublished: it never gets a code or weights link.
+export const research = {
+  title: 'Screening mitral valve disease from paper ECGs',
+  meta: 'Research in MLCV Lab, Fasilkom UI',
+  digitization: {
+    title: 'Paper ECG digitization',
+    text: 'Many ECGs exist only as paper printouts. I built a digitizer that turns a scan into a calibrated 12-lead signal, and included an overlap-aware trace tracker. It has no learned parts, marks where traces overlap, and was run on 5,626 scans.',
+    stack: ['Python', 'OpenCV'],
+    steps: [
+      'Ink extraction',
+      'Rows and columns',
+      'Lead crops',
+      'Trace following',
+      'Calibration and overlap marks',
+    ],
+  },
+  screening: {
+    title: 'Signal-based screening',
+    text: 'Echocardiography is not available everywhere, but ECGs are cheap. I tested whether a 1D ResNet on the recovered signal can screen for mitral regurgitation and stenosis as well as a model reading a picture of the scan. On 3,626 scans it had never seen, it was about as accurate as the image model, about 2x faster on GPU and 4x on CPU.',
+    stack: ['Python', 'PyTorch', 'scikit-learn'],
+    limit: 'Single-centre data, not yet validated by practitioners.',
+  },
 }
 
-export const researchProjects: Project[] = [
-  {
-    id: 'ecg-digitization',
-    title: 'Paper ECG Waveform Digitization',
-    description:
-      'Paper ECG scans can’t feed an ML model directly. Built an end-to-end pipeline: preprocessing, lead cropping, and calibrated voltage/time reconstruction, with recovery for noisy or clipped traces — output ready for downstream training.',
-    stack: ['Python', 'OpenCV'],
-    role: 'Solo research, MLCV Lab',
-    private: true,
-    image: 'ecg-digitization',
-    imageFit: 'contain',
-  },
-  {
-    id: 'mitral-classification',
-    title: 'Improving Mitral Valve Disease Classification: a Signal-Based Deep Learning Approach',
-    description:
-      'Screening mitral valve disease from digitized 12-lead ECG signals — a cheaper alternative to echocardiography. A hierarchical control-vs-disease-then-MR-vs-MS cascade, ensembled across architectures, reached macro F1 0.6354 / AUC 0.8566.',
-    stack: ['Python', 'PyTorch', 'scikit-learn'],
-    role: 'Solo research, MLCV Lab',
-    private: true,
-    image: 'mitral-results-chart',
-  },
+/** Thesis tables 4.1 and 4.5. The image model is from an earlier study (mine: false). */
+export const screeningModels = [
+  { label: 'Image model (earlier study)', mine: false, cpu: 2780, gpu: 324 },
+  { label: 'Signal, plain digitizer', mine: true, cpu: 645, gpu: 165 },
+  { label: 'Signal, tracking digitizer', mine: true, cpu: 677, gpu: 177 },
 ]
 
-export const engineeringProjects: Project[] = [
+export const pilah = {
+  title: 'PILAH 2.0',
+  meta: 'Software Engineer and Scrum Master, team of 7. Sep–Dec 2026.',
+  text: 'A waste bank app where deposited recyclables become money in a customer’s balance, built for a real client. I built the payout and deposit ledger, member registration and approval, product analytics and parts of the shared design system, ran mutation testing on the money code, and also served as Scrum Master.',
+  stack: ['Django REST', 'Flutter', 'PostgreSQL', 'PostHog'],
+  screens: screens.pilah,
+  links: [
+    { label: 'pilah.live', href: 'https://pilah.live' },
+    {
+      label: 'Google Play',
+      href: 'https://play.google.com/store/apps/details?id=com.mobile.pilahapp',
+    },
+  ],
+}
+
+export const precia = {
+  title: 'PRECIA',
+  subtitle: 'Precision and Intelligent Analytics for Medicine',
+  meta: 'Developed AI Registry and Mitral Service Pages',
+  text: 'A clinical AI platform for cardiology screening. I built the mitral classification service end to end (ONNX ensemble, image quality check, Docker with GPU) and the AI Registry, which manages each AI module’s lifecycle and access, across the Django backend and Next.js frontend.',
+  stack: ['FastAPI', 'Django', 'Next.js', 'MLflow'],
+  screens: screens.precia,
+}
+
+export const moreProjects = [
   {
-    id: 'precia',
-    title: 'PRECIA (Precision & Intelligent Analytics for Medicine)',
-    description:
-      'A clinical AI platform for cardiology screening built around ECG digitization. Built the mitral classification microservice end-to-end, plus the cross-cutting "AI Registry" feature spanning the Django backend and Next.js frontend — turning the research above into something clinicians use.',
-    stack: ['FastAPI', 'Django', 'Next.js', 'MLflow'],
-    role: 'Primary author (mitral service) · Feature owner (AI Registry, BE+FE)',
-    private: true,
-    image: 'precia-login',
-  },
-  {
-    id: 'compfest-17',
     title: 'COMPFEST 17',
-    description:
-      'A large-scale event platform spanning Academy, Xcelerate, Main Event, and a Virtual Playground rewards system. Built the Academy student dashboard, its points-history API, and the walk-in interview registration flow.',
-    stack: ['React Router', 'NestJS', 'PostgreSQL'],
-    role: 'Software Engineering Staff · ~20-person team',
-    repoUrl: 'https://github.com/COMPFEST/furnace',
-    image: 'compfest-homepage',
+    role: 'Software Engineering Staff',
+    stack: ['React Router', 'NestJS', 'Prisma', 'PostgreSQL'],
+    text: 'Event platform for a large student tech festival. I built the points-history API with tests and docs, notification and academy dashboard endpoints, the Academy student dashboard, and the walk-in interview registration and queue flow.',
+    repo: 'https://github.com/COMPFEST/furnace',
+    screens: screens.compfest,
   },
   {
-    id: 'vessel',
     title: 'Vessel',
-    description:
-      'A hybrid Web2/Web3 trade-finance platform: invoices tokenized as NFTs, funding pools live on-chain, investors still transact in IDR. Built the investor funding flow and admin KYC-verification dashboard.',
-    stack: ['Next.js', 'TypeScript'],
-    role: 'Contributor, 3-person team',
-    repoUrl: 'https://github.com/MaulRai/vessel',
-    image: 'vessel-homepage',
+    role: 'Developer',
+    stack: ['Next.js', 'TypeScript', 'Rust'],
+    text: 'A Web2/Web3 trade-finance platform: invoices become NFTs and funding pools live on-chain while investors transact in rupiah. I built the investor funding flow and the admin business-verification dashboard, and fixed backend funding and invoice-approval error handling.',
+    repo: 'https://github.com/MaulRai/vessel',
+    screens: screens.vessel,
   },
   {
-    id: 'vigilnet',
     title: 'VigilNet',
-    description:
-      'A real-time event safety and SOS platform. Designed a BLE peer-to-peer crowd-density feature (native Android plugin + TypeScript bridge), and replaced a placeholder map with a live Leaflet heatmap.',
-    stack: ['React', 'TypeScript', 'Fastify'],
-    role: 'Contributor, 2-person team',
-    repoUrl: 'https://github.com/VigilNet/mobile',
-    image: 'vigilnet-homepage',
+    role: 'Developer',
+    stack: ['React', 'TypeScript', 'Capacitor'],
+    text: 'An event safety and SOS platform. I built Bluetooth LE peer-to-peer crowd-density detection as a native Android plugin with a TypeScript bridge, and replaced a placeholder map with a live Leaflet heatmap.',
+    repo: 'https://github.com/VigilNet/mobile',
+    screens: screens.vigilnet,
   },
 ]

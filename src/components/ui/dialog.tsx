@@ -44,6 +44,19 @@ function DialogOverlay({
   )
 }
 
+function DialogTitle({
+  className,
+  ...props
+}: React.ComponentProps<typeof DialogPrimitive.Title>) {
+  return (
+    <DialogPrimitive.Title
+      data-slot="dialog-title"
+      className={cn("text-base font-medium", className)}
+      {...props}
+    />
+  )
+}
+
 function DialogContent({
   className,
   children,
@@ -84,5 +97,6 @@ export {
   DialogContent,
   DialogOverlay,
   DialogPortal,
+  DialogTitle,
   DialogTrigger,
 }

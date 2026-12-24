@@ -1,43 +1,64 @@
 import {
-  SiPython,
-  SiPytorch,
-  SiOpencv,
-  SiMlflow,
-  SiScikitlearn,
-  SiTypescript,
-  SiReact,
-  SiNestjs,
+  SiDart,
   SiDjango,
+  SiDocker,
+  SiFastapi,
+  SiFlutter,
+  SiGithubactions,
+  SiMlflow,
+  SiNestjs,
+  SiNextdotjs,
+  SiNumpy,
+  SiOnnx,
+  SiOpencv,
+  SiOpenjdk,
+  SiPandas,
   SiPostgresql,
   SiPrisma,
-  SiDocker,
-  SiKubernetes,
+  SiPython,
+  SiPytorch,
+  SiReact,
+  SiRust,
+  SiScikitlearn,
+  SiTypescript,
 } from '@icons-pack/react-simple-icons'
-import { Cloud, type LucideIcon } from 'lucide-react'
-import type { ComponentType } from 'react'
+import { Database } from 'lucide-react'
+import type { ComponentType, SVGProps } from 'react'
 
 export interface Skill {
   name: string
-  icon: ComponentType<{ size?: number; className?: string; title?: string }> | LucideIcon
-  /** brand hex color from simple-icons, used at low opacity for the icon tint */
-  color?: string
+  icon: ComponentType<SVGProps<SVGSVGElement>>
+  /** brand colour of the logo */
+  color: string
+  ai?: boolean
 }
 
-// Ordered deliberately: AI/ML first, then software engineering — no visual
-// divider between the two groups, the order itself carries the signal.
+// AI/ML first, then software engineering. SQL has no brand logo in Simple Icons,
+// so it uses a plain glyph.
 export const skills: Skill[] = [
-  { name: 'Python', icon: SiPython, color: '#3776AB' },
-  { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C' },
-  { name: 'OpenCV', icon: SiOpencv, color: '#5C3EE8' },
-  { name: 'MLflow', icon: SiMlflow, color: '#0194E2' },
-  { name: 'scikit-learn', icon: SiScikitlearn, color: '#F7931E' },
+  { name: 'Python', icon: SiPython, color: '#3776AB', ai: true },
+  { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C', ai: true },
+  { name: 'scikit-learn', icon: SiScikitlearn, color: '#F7931E', ai: true },
+  { name: 'OpenCV', icon: SiOpencv, color: '#5C3EE8', ai: true },
+  { name: 'pandas', icon: SiPandas, color: '#150458', ai: true },
+  { name: 'NumPy', icon: SiNumpy, color: '#013243', ai: true },
+  { name: 'MLflow', icon: SiMlflow, color: '#0194E2', ai: true },
+  { name: 'ONNX', icon: SiOnnx, color: '#005CED', ai: true },
   { name: 'TypeScript', icon: SiTypescript, color: '#3178C6' },
-  { name: 'React / Next.js', icon: SiReact, color: '#61DAFB' },
-  { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
+  { name: 'Dart', icon: SiDart, color: '#0175C2' },
+  { name: 'Java', icon: SiOpenjdk, color: '#161819' },
+  { name: 'Rust', icon: SiRust, color: '#161819' },
+  { name: 'SQL', icon: Database, color: '#4F5456' },
   { name: 'Django', icon: SiDjango, color: '#092E20' },
+  { name: 'FastAPI', icon: SiFastapi, color: '#009688' },
+  { name: 'NestJS', icon: SiNestjs, color: '#E0234E' },
+  { name: 'Next.js', icon: SiNextdotjs, color: '#161819' },
+  { name: 'React', icon: SiReact, color: '#149ECA' },
+  { name: 'Flutter', icon: SiFlutter, color: '#02569B' },
   { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
   { name: 'Prisma', icon: SiPrisma, color: '#2D3748' },
   { name: 'Docker', icon: SiDocker, color: '#2496ED' },
-  { name: 'Kubernetes', icon: SiKubernetes, color: '#326CE5' },
-  { name: 'AWS', icon: Cloud, color: '#FF9900' },
+  { name: 'GitHub Actions', icon: SiGithubactions, color: '#2088FF' },
 ]
+
+export const practices = 'Practices: Test-Driven Development, Mutation Testing, Scrum.'

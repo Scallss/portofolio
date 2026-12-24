@@ -1,34 +1,22 @@
-export interface Achievement {
-  title: string
-  result: string
-  format: string
-  /** problem + solution summary — filled in separately */
-  description?: string
-  /** key into achievementImages — undefined renders a placeholder */
-  image?: string
-  /** 'contain' for non-photo assets (e.g. a diagram) that shouldn't get cropped */
-  imageFit?: 'cover' | 'contain'
-  accent: 'blue' | 'violet' | 'amber'
-}
+import techsprintPhoto from '@/assets/techsprint.avif'
+import ssfunsDiagram from '@/assets/ssfuns.avif'
 
-export const achievements: Achievement[] = [
+export const achievements = [
   {
-    title: 'TechSprint 2026',
-    result: '1st Runner-up + Best Data Insight',
-    format: '24-hour offline hackathon',
-    description:
-      'Built an automated pipeline to catch inventory shrinkage before it becomes a loss — 100% precision, 91.8% recall on restock detection.',
-    accent: 'blue',
-    image: 'techsprint',
+    title: '1st Runner-up and Best Data Insight',
+    event: 'TechSprint 2026, 24-hour offline competition',
+    text: 'Our team’s pipeline checks 170,000+ messy sales records against warehouse stock in under 1 second, catches 9 in 10 cases where an ingredient needed restocking, with no false alarms, and narrows missing-stock warnings from 631 to 29 by filtering out bad data.',
+    image: techsprintPhoto,
+    alt: 'The team on stage with their TechSprint 2026 award',
+    fit: 'cover' as const,
   },
   {
-    title: 'SSFUNS 2026',
-    result: 'Finalist — SSDS division',
-    format: 'Fully online, ongoing',
-    description:
-      'Forecasted river water levels 8 months out for flood early-warning — a tailored model per station, reaching a leaderboard RMSE of 1.578.',
-    accent: 'violet',
-    image: 'ssfuns',
-    imageFit: 'contain',
+    title: '4th place',
+    event: 'SSFUNS 2026, data science division',
+    text: 'Our team forecast water levels at 30 river stations 8 months ahead from 84,000+ readings, typically within 12% of each station’s usual rise and fall.',
+    image: ssfunsDiagram,
+    alt: 'Diagram of the SSFUNS 2026 forecasting pipeline',
+    // A diagram: show all of it rather than cropping.
+    fit: 'contain' as const,
   },
 ]

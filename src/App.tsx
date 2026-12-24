@@ -1,7 +1,7 @@
 import { Navbar } from '@/components/Navbar'
 import { Hero } from '@/components/Hero'
-import { ExperienceEducation } from '@/components/ExperienceEducation'
 import { ProjectsSection } from '@/components/ProjectsSection'
+import { ExperienceEducation } from '@/components/ExperienceEducation'
 import { AchievementsSection } from '@/components/AchievementsSection'
 import { SkillsSection } from '@/components/SkillsSection'
 import { Footer } from '@/components/Footer'
@@ -9,14 +9,20 @@ import { Footer } from '@/components/Footer'
 function App() {
   return (
     <>
+      <a
+        href="#main"
+        className="sr-only z-50 rounded-lg bg-card font-semibold shadow-md focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:px-4 focus:py-3"
+      >
+        Skip to content
+      </a>
       <Navbar />
-      <div id="top" className="px-6 md:px-12 xl:px-20 2xl:px-52">
+      <main id="main">
         <Hero />
-        <ExperienceEducation />
         <ProjectsSection />
+        <ExperienceEducation />
         <AchievementsSection />
         <SkillsSection />
-      </div>
+      </main>
       <Footer />
     </>
   )

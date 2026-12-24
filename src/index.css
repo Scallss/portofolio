@@ -2,125 +2,40 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The site is light only. This keeps shadcn's `dark:` styles tied to a class
+   that is never set, instead of the visitor's OS theme. */
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #faf9f5;
-  --foreground: #0a0a0a;
-  --card: #faf9f5;
-  --card-foreground: oklch(0.145 0 0);
+  color-scheme: light;
+  --background: #f1f3ef;
+  --foreground: #161819;
+  --card: #ffffff;
+  --card-foreground: #161819;
   --popover: #ffffff;
-  --popover-foreground: #28261b;
-  --primary: #90a1b9;
+  --popover-foreground: #161819;
+  --primary: #161819;
   --primary-foreground: #ffffff;
-  --secondary: #cad5e2;
-  --secondary-foreground: #314158;
-  --muted: #e7e5e4;
-  --muted-foreground: #79716b;
-  --accent: #e9e6dc;
-  --accent-foreground: #1b1d27;
-  --destructive: #141413;
-  --destructive-foreground: #ffffff;
-  --border: #d6d3d1;
-  --input: #e5e5e5;
-  --ring: #62748e;
-  --chart-1: #8ec5ff;
-  --chart-2: #c4b4ff;
-  --chart-3: #ded8c4;
-  --chart-4: #90a1b9;
-  --chart-5: #0084d1;
-  --accent-violet: #7c5cfc;
-  --accent-amber: #c9930a;
-  /* Fixed (non-theme-switching) variants for solid badge fills with white
-     text — the theme-adaptive chart/accent colors above flip to pale tints
-     in dark mode, which breaks white-on-fill contrast. */
-  --badge-blue: #0084d1;
-  --badge-violet: #7c5cfc;
-  --badge-amber: #c9930a;
-  --sidebar: #f5f4ee;
-  --sidebar-foreground: #292524;
-  --sidebar-primary: #62748e;
-  --sidebar-primary-foreground: #fbfbfb;
-  --sidebar-accent: #e9e6dc;
-  --sidebar-accent-foreground: #343434;
-  --sidebar-border: #cad5e2;
-  --sidebar-ring: #90a1b9;
-  --font-display: 'Space Grotesk Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-sans: 'IBM Plex Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --radius: 0.5rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-  --tracking-normal: 0em;
-  --spacing: 0.22rem;
-}
+  --secondary: #ffffff;
+  --secondary-foreground: #161819;
+  --muted: #e8ebe5;
+  --muted-foreground: #4f5456;
+  --accent: #e8ebe5;
+  --accent-foreground: #161819;
+  --destructive: #b3261e;
+  --border: #d8dcd6;
+  --input: #d8dcd6;
+  --ring: #0b5c46;
+  --radius: 0.875rem;
 
-.dark {
-  --background: #262624;
-  --foreground: #c3c0b6;
-  --card: #262624;
-  --card-foreground: #faf9f5;
-  --popover: #30302e;
-  --popover-foreground: #e5e5e2;
-  --primary: #b8e6fe;
-  --primary-foreground: #0a0a0a;
-  --secondary: #faf9f5;
-  --secondary-foreground: #30302e;
-  --muted: #1b1b19;
-  --muted-foreground: #b7b5a9;
-  --accent: #1a1915;
-  --accent-foreground: #f5f4ee;
-  --destructive: #ef4444;
-  --destructive-foreground: #ffffff;
-  --border: #3e3e38;
-  --input: #52514a;
-  --ring: #cad5e2;
-  --chart-1: #00bcff;
-  --chart-2: #c4b4ff;
-  --chart-3: #e7e5e4;
-  --chart-4: #62748e;
-  --chart-5: #cefafe;
-  --accent-violet: #a78bfa;
-  --accent-amber: #fbbf24;
-  --sidebar: #1f1e1d;
-  --sidebar-foreground: #c3c0b6;
-  --sidebar-primary: #343434;
-  --sidebar-primary-foreground: #fbfbfb;
-  --sidebar-accent: #0f0f0e;
-  --sidebar-accent-foreground: #c3c0b6;
-  --sidebar-border: #ebebeb;
-  --sidebar-ring: #b5b5b5;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
-  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --radius: 0.5rem;
-  --shadow-x: 0;
-  --shadow-y: 1px;
-  --shadow-blur: 3px;
-  --shadow-spread: 0px;
-  --shadow-opacity: 0.1;
-  --shadow-color: oklch(0 0 0);
-  --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-  --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-  --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-  --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-  --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-  --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
+  /* One colour per featured project. */
+  --brand: #0b5c46;
+  --trace: #b3261e;
+  --ecg-paper: #fbe7e2;
+  --pilah: #1f4f3a;
+  --precia: #10204c;
+
+  --page-pad: clamp(20px, 5.5vw, 80px);
 }
 
 @theme inline {
@@ -139,101 +54,78 @@
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-accent-violet: var(--accent-violet);
-  --color-accent-amber: var(--accent-amber);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --color-brand: var(--brand);
+  --color-trace: var(--trace);
+  --color-pilah: var(--pilah);
+  --color-precia: var(--precia);
 
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
-  --font-serif: var(--font-serif);
-  --font-display: var(--font-display);
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
 
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
-
-  --shadow-2xs: var(--shadow-2xs);
-  --shadow-xs: var(--shadow-xs);
-  --shadow-sm: var(--shadow-sm);
-  --shadow: var(--shadow);
-  --shadow-md: var(--shadow-md);
-  --shadow-lg: var(--shadow-lg);
-  --shadow-xl: var(--shadow-xl);
-  --shadow-2xl: var(--shadow-2xl);
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  body {
-    @apply bg-background text-foreground;
-    overflow-x: hidden;
-  }
   html {
     @apply font-sans;
     scroll-behavior: smooth;
   }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+  body {
+    @apply bg-background text-foreground antialiased;
   }
 }
 
-/* Fine, tactile grain over the whole page — a fixed overlay so it never
-   scrolls with content or gets distorted by section backgrounds. */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  pointer-events: none;
-  opacity: 0.035;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+@utility page-x {
+  padding-inline: var(--page-pad);
 }
 
-.dark body::before {
-  opacity: 0.05;
-  mix-blend-mode: overlay;
+@utility section-y {
+  padding-block: clamp(56px, 7vw, 104px);
 }
 
-/* Soft blurred color glows — reuse existing chart hues, never a new color. */
-.glow-blob {
-  position: absolute;
-  z-index: -1;
-  border-radius: 9999px;
-  filter: blur(80px);
-  pointer-events: none;
+@utility wrap {
+  margin-inline: auto;
+  max-width: 1280px;
 }
 
+@utility heading-section {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4vw, 3.5rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+}
+
+@utility heading-feature {
+  font-family: var(--font-display);
+  font-size: clamp(2.125rem, 4.2vw, 3.75rem);
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+}
+
+/* ECG chart paper behind the research section. */
+@utility ecg-paper {
+  background-color: var(--ecg-paper);
+  background-image:
+    repeating-linear-gradient(0deg, rgb(179 38 30 / 0.08) 0 1px, transparent 1px 28px),
+    repeating-linear-gradient(90deg, rgb(179 38 30 / 0.08) 0 1px, transparent 1px 28px);
+}
+
+/* Hero entrance, once on load. */
 @keyframes reveal-up {
   from {
     opacity: 0;
-    transform: translateY(0.6em);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+    transform: translateY(16px);
   }
 }
 
@@ -242,6 +134,9 @@ body::before {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
   .reveal {
     animation: none;
   }
