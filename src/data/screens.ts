@@ -49,13 +49,13 @@ export const screens = {
     },
     {
       src: pilah01,
-      title: 'Batch payout draft (currently switched off)',
+      title: 'Batch payout draft',
       alt: 'A payout draft for 14 customers showing one customer\'s balance, deduction and amount paid above the batch totals.',
       device: 'phone',
     },
     {
       src: pilah03,
-      title: 'Payout confirmation (currently switched off)',
+      title: 'Payout confirmation',
       alt: 'A confirmation sheet stating that 14 customers will be paid Rp 2.307.000 and their balances reduced.',
       device: 'phone',
     },
