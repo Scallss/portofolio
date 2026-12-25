@@ -6,6 +6,6 @@ export const profile = {
     'Computer Science student at Universitas Indonesia and former AI research intern at the MLCV Lab, focused on software and AI engineering.',
   email: 'pascalhafidz2005@gmail.com',
   github: 'https://github.com/Scallss',
-  linkedin: 'https://www.linkedin.com/in/pascal-fajri-9a44b0337/',
+  linkedin: 'https://www.linkedin.com/in/pascal-fajri/',
   resume: '/CV_Pascal.pdf',
 }

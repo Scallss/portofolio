@@ -60,7 +60,7 @@ export const moreProjects = [
     title: 'COMPFEST 17',
     role: 'Software Engineering Staff',
     stack: ['React Router', 'NestJS', 'Prisma', 'PostgreSQL'],
-    text: 'Event platform for a large student tech festival. I built the points-history API with tests and docs, notification and academy dashboard endpoints, the Academy student dashboard, and the walk-in interview registration and queue flow.',
+    text: 'I built full-stack features for an event platform for a student-led university tech festival: the Academy student dashboard, points history, notifications, and walk-in interview registration and queue.',
     repo: 'https://github.com/COMPFEST/furnace',
     screens: screens.compfest,
   },
