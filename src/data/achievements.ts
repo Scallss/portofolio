@@ -1,5 +1,5 @@
 import techsprintPhoto from '@/assets/techsprint.avif'
-import ssfunsDiagram from '@/assets/ssfuns.avif'
+import ssfunsCertificate from '@/assets/ssfuns-certificate.avif'
 
 export const achievements = [
   {
@@ -11,12 +11,12 @@ export const achievements = [
     fit: 'cover' as const,
   },
   {
-    title: '4th place',
+    title: 'Finalist',
     event: 'SSFUNS 2026, data science division',
     text: 'Our team forecast water levels at 30 river stations 8 months ahead from 84,000+ readings, typically within 12% of each station’s usual rise and fall.',
-    image: ssfunsDiagram,
-    alt: 'Diagram of the SSFUNS 2026 forecasting pipeline',
-    // A diagram: show all of it rather than cropping.
+    image: ssfunsCertificate,
+    alt: 'SSFUNS 2026 certificate naming Pascal Hafidz Fajri an SSDS finalist',
+    // A certificate: show all of it rather than cropping.
     fit: 'contain' as const,
   },
 ]
