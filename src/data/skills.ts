@@ -5,6 +5,7 @@ import {
   SiFastapi,
   SiFlutter,
   SiGithubactions,
+  SiLatex,
   SiMlflow,
   SiNestjs,
   SiNextdotjs,
@@ -22,7 +23,7 @@ import {
   SiScikitlearn,
   SiTypescript,
 } from '@icons-pack/react-simple-icons'
-import { Database } from 'lucide-react'
+import { Database, FileSpreadsheet, FileText } from 'lucide-react'
 import type { ComponentType, SVGProps } from 'react'
 
 export interface Skill {
@@ -33,8 +34,8 @@ export interface Skill {
   ai?: boolean
 }
 
-// AI/ML first, then software engineering. SQL has no brand logo in Simple Icons,
-// so it uses a plain glyph.
+// AI/ML first, then software engineering, then document tools. SQL, Word and
+// Excel have no brand logo in Simple Icons, so they use plain glyphs.
 export const skills: Skill[] = [
   { name: 'Python', icon: SiPython, color: '#3776AB', ai: true },
   { name: 'PyTorch', icon: SiPytorch, color: '#EE4C2C', ai: true },
@@ -59,6 +60,9 @@ export const skills: Skill[] = [
   { name: 'Prisma', icon: SiPrisma, color: '#2D3748' },
   { name: 'Docker', icon: SiDocker, color: '#2496ED' },
   { name: 'GitHub Actions', icon: SiGithubactions, color: '#2088FF' },
+  { name: 'LaTeX', icon: SiLatex, color: '#008080' },
+  { name: 'Microsoft Word', icon: FileText, color: '#4F5456' },
+  { name: 'Microsoft Excel', icon: FileSpreadsheet, color: '#4F5456' },
 ]
 
 export const practices = 'Practices: Test-Driven Development, Mutation Testing, Scrum.'

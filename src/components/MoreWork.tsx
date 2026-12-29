@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { Card } from '@/components/ui/card'
 import { ScreenGallery } from '@/components/ScreenGallery'
 import { moreProjects } from '@/data/projects'
@@ -27,17 +26,9 @@ export function MoreWork() {
                     <br />
                     <span className="text-muted-foreground">{project.stack.join(', ')}</span>
                   </p>
-                  <p className="flex-1 text-[0.9375rem] leading-relaxed text-muted-foreground">
+                  <p className="text-[0.9375rem] leading-relaxed text-muted-foreground">
                     {project.text}
                   </p>
-                  <a
-                    href={project.repo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center gap-1.5 self-start text-[0.9375rem] font-semibold underline underline-offset-4"
-                  >
-                    View code <ArrowUpRight className="size-4" />
-                  </a>
                 </div>
               </Card>
             </li>
